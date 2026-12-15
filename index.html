@@ -3,230 +3,210 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>資料を、1本の説明動画に ─ 見本集</title>
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="新人研修、お客様への案内、営業資料、商品説明を、スマホで見られる短い動画へ。資料から作る説明動画の自主制作サンプルと料金の目安。">
+<meta name="theme-color" content="#172235">
+<title>説明動画制作｜その説明、もう何度も繰り返さなくていい。</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{
- --paper:#ECEFF3; --sheet:#FFFFFF; --ink:#172235; --graphite:#5A6577; --rule:#D5DBE3;
- --marker:#F4E04D; --mint:#9ED9C6; --peach:#F6B9A0;
- --disp:"Dela Gothic One",sans-serif; --body:"Zen Kaku Gothic New",sans-serif; --mono:"IBM Plex Mono",monospace;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-html,body{overflow-x:clip}
-h1,h2,h3,p,dd{word-break:auto-phrase;text-wrap:pretty}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-
-/* ---------- hero ---------- */
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;min-height:min(760px,100vh);padding-block:56px 40px}
-.eyebrow{font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--graphite);margin:0 0 20px}
-h1{font-family:var(--disp);font-weight:400;font-size:clamp(38px,5.6vw,68px);line-height:1.28;letter-spacing:.01em;margin:0}
-h1 .hl{position:relative;white-space:nowrap;z-index:0}
-h1 .hl::after{content:"";position:absolute;left:-.08em;right:-.08em;bottom:.06em;height:.42em;background:var(--marker);z-index:-1;border-radius:3px 8px 4px 10px;transform-origin:left;transform:scaleX(0) skewX(-8deg);animation:swipe .7s cubic-bezier(.6,0,.2,1) .5s forwards}
-@keyframes swipe{to{transform:scaleX(1) skewX(-8deg)}}
-.lead{max-width:30em;margin:28px 0 0;color:#2D3A4F;font-size:17px}
-.spec{display:flex;flex-wrap:wrap;gap:8px 20px;margin:28px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:13px;color:var(--graphite)}
-.spec li::before{content:"";display:inline-block;width:7px;height:7px;background:var(--ink);border-radius:50%;margin-right:8px;vertical-align:2px}
-.cta{display:inline-flex;align-items:center;gap:10px;margin-top:36px;padding:14px 26px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border-radius:99px;transition:transform .2s}
-.cta:hover{transform:translateY(-2px)}
-.cta svg{width:16px;height:16px}
-
-/* 資料の紙 → スマホ */
-.stage{position:relative;height:600px;margin-right:12px}
-.doc{position:absolute;left:2%;top:6%;width:66%;height:84%;background:var(--sheet);border-radius:4px;box-shadow:0 1px 0 var(--rule),0 18px 40px rgba(23,34,53,.10);transform:rotate(-5deg);padding:34px 32px;overflow:hidden}
-.doc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;background:repeating-linear-gradient(to bottom,transparent 0 28px,var(--paper) 28px 40px);opacity:.9}
-.doc i{display:block;height:9px;border-radius:5px;background:var(--rule);margin:0 0 14px 14px}
-.doc i.t{height:16px;width:58%;background:#BFC7D2;margin-bottom:26px}
-.doc i.m{background:linear-gradient(90deg,var(--marker) 0 70%,var(--rule) 70%)}
-.doc b{display:block;width:44%;height:90px;margin:22px 0 22px 14px;border:2px dashed #BFC7D2;border-radius:8px}
-.phone{position:absolute;width:31%;aspect-ratio:9/16;border-radius:26px;background:#0F1726;padding:7px;box-shadow:0 24px 50px rgba(23,34,53,.28)}
-.phone video{width:100%;height:100%;object-fit:cover;border-radius:20px;display:block;background:#223}
-.p1{right:30%;top:16%;transform:rotate(-7deg);z-index:1}
-.p2{right:12%;top:4%;transform:rotate(2deg);z-index:3;width:34%}
-.p3{right:0;top:30%;transform:rotate(9deg);z-index:2}
-.phone{opacity:0;animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
-.p1{animation-delay:.15s}.p2{animation-delay:.3s}.p3{animation-delay:.45s}
-@keyframes rise{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
-
-/* ---------- gallery ---------- */
-.gallery{padding-block:40px 80px}
-.ghead{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px}
-h2{font-family:var(--disp);font-weight:400;font-size:clamp(28px,3.4vw,40px);margin:0;line-height:1.3}
-h2 small{font-family:var(--mono);font-size:15px;color:var(--graphite);margin-left:12px;vertical-align:6px}
-.tabs{display:flex;gap:6px;align-self:flex-end;margin-bottom:-1px}
-.tab{font:700 15px var(--body);color:var(--ink);background:#DDE2E9;border:0;border-radius:12px 12px 0 0;padding:10px 20px 12px;cursor:pointer;transition:background .2s,transform .2s;transform:translateY(4px)}
-.tab span{font-family:var(--mono);font-weight:500;font-size:12px;margin-left:6px;color:var(--graphite)}
-.tab[aria-pressed="true"]{background:var(--sheet);transform:none}
-.tab[data-f="図解"][aria-pressed="true"]{box-shadow:inset 0 4px 0 var(--mint)}
-.tab[data-f="写真"][aria-pressed="true"]{box-shadow:inset 0 4px 0 var(--peach)}
-.tab[data-f="all"][aria-pressed="true"]{box-shadow:inset 0 4px 0 var(--ink)}
-.sheet{background:var(--sheet);border-radius:0 0 16px 16px;padding:36px 32px 40px;box-shadow:0 18px 40px rgba(23,34,53,.07)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:36px 26px}
-.card{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start}
-.card .thumb{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px var(--rule);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
-.card img{width:100%;height:100%;object-fit:cover;display:block}
-.card .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .25s}
-.card .play svg{width:20px;height:20px;margin-left:4px;fill:var(--ink)}
-.card .dur{position:absolute;right:10px;bottom:10px;font:500 12px var(--mono);color:#fff;background:rgba(15,23,38,.78);padding:2px 8px;border-radius:6px}
-.card:hover .thumb,.card:focus-visible .thumb{transform:translateY(-6px);box-shadow:0 0 0 1px var(--rule),0 22px 36px rgba(23,34,53,.18)}
-.card:hover .play{transform:scale(1.08)}
-.card:focus-visible{outline:none}
-.card:focus-visible .thumb{outline:3px solid var(--ink);outline-offset:4px}
-.use{display:inline-block;align-self:flex-start;margin:14px 0 2px;font-size:12px;font-weight:700;padding:1px 10px;border-radius:99px}
-.use.z{background:#E2F4EE}.use.s{background:#FDEBE3}
-.card h3{font-size:16px;font-weight:700;margin:2px 0 0;line-height:1.5}
-.card p{font-size:13px;color:var(--graphite);margin:4px 0 0;line-height:1.6}
-.card[hidden]{display:none}
-
-/* ---------- player ---------- */
-dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:#fff}
-dialog::backdrop{background:rgba(15,23,38,.94);backdrop-filter:blur(8px)}
-.pl{height:100%;display:grid;grid-template-columns:1fr auto minmax(260px,360px) 1fr;align-items:center;gap:32px;padding:24px}
-.pl video{grid-column:2;height:min(86vh,calc((100vw - 48px) * 16 / 9));aspect-ratio:9/16;border-radius:18px;background:#000;display:block}
-.info{grid-column:3}
-.info .use{color:var(--ink)}
-.info h3{font-weight:700;font-size:24px;line-height:1.5;margin:10px 0 8px}
-.info p{color:#C9D2DF;margin:0 0 18px;font-size:15px}
-.info dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:13px;color:#C9D2DF;margin:0}
-.info dt{font-family:var(--mono);color:#8A97AB}
-.info dd{margin:0}
-.nav{display:flex;gap:10px;margin-top:26px}
-.btn{font:700 14px var(--body);color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:9px 18px;cursor:pointer}
-.btn:hover{background:rgba(255,255,255,.2)}
-.close{position:fixed;top:18px;right:18px;width:46px;height:46px;padding:0;display:grid;place-items:center}
-.close svg{width:18px;height:18px}
-
-footer{border-top:1px solid var(--rule);padding-block:28px 48px;color:var(--graphite);font-size:13px}
-footer p{margin:2px 0}
-
-@media (max-width:900px){
- .hero{grid-template-columns:1fr;min-height:0;padding-top:40px}
- .stage{height:460px;max-width:520px;width:100%;margin:0 auto}
- .pl{grid-template-columns:1fr;grid-auto-rows:auto;align-content:center;justify-items:center;gap:16px;padding:64px 16px 24px;overflow:auto}
- .pl video{grid-column:1;height:min(62vh,calc((100vw - 32px) * 16 / 9))}
- .info{grid-column:1;width:100%;max-width:420px}
- .info h3{font-size:20px;margin:6px 0}
- .info p,.info dl{display:none}
- .nav{margin-top:10px}
-}
-@media (max-width:600px){
- .wrap{padding:0 16px}
- .stage{height:380px}
- .sheet{padding:24px 14px 28px;border-radius:0 0 12px 12px}
- .grid{grid-template-columns:1fr 1fr;gap:26px 14px}
- .tab{padding:8px 13px 10px;font-size:14px}
- .card .play{width:46px;height:46px;margin:-23px 0 0 -23px}
- .card p{display:none}
-}
-@media (prefers-reduced-motion:reduce){
- *,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
- html{scroll-behavior:auto}
-}
-</style>
+<link rel="stylesheet" href="sales-v4.css">
+<script src="sales-v4-config.js" defer></script><script src="sales-v4-data.js" defer></script><script src="sales-v4.js" defer></script>
 </head>
 <body>
-<main>
-<section class="wrap hero">
- <div>
-  <p class="eyebrow">資料から作る、縦型の説明動画</p>
-  <h1>毎回の説明を、<br><span class="hl">1本の動画</span>に。</h1>
-  <p class="lead">操作マニュアル、研修資料、お客様への案内。いつも口で説明している内容を、図解と字幕、ナレーションつきの短い動画にまとめます。</p>
-  <ul class="spec"><li>縦型 9:16</li><li>60〜120秒</li><li>字幕・ナレーションつき</li></ul>
-  <a class="cta" href="#samples">見本を見る<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5"/></svg></a>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+ <div class="wrap top-in">
+  <a class="brand" href="#hero">説明動画制作</a>
+  <nav aria-label="ページ内の移動"><a href="#uses-sec">用途</a><a href="#samples">制作例</a><a href="#impact">試算</a><a href="#pricing">料金</a><a href="#faq">質問</a></nav>
+  <a class="btn ink sm" href="#brief">依頼の準備</a>
  </div>
- <div class="stage" aria-hidden="true">
-  <div class="doc"><i class="t"></i><i></i><i class="m" style="width:86%"></i><i style="width:72%"></i><b></b><i style="width:90%"></i><i style="width:64%"></i><i class="m" style="width:78%"></i><i style="width:55%"></i></div>
-  <div class="phone p1"><video src="loop/04.mp4" muted autoplay loop playsinline></video></div>
-  <div class="phone p2"><video src="loop/07s.mp4" muted autoplay loop playsinline></video></div>
-  <div class="phone p3"><video src="loop/01.mp4" muted autoplay loop playsinline></video></div>
+</header>
+
+<main id="main">
+<section class="wrap hero" id="hero">
+ <div class="hero-copy">
+  <p class="eyebrow">店舗・企業・個人事業主の方へ</p>
+  <h1>その説明、<br>もう何度も<br><span class="hl">繰り返さなくていい。</span></h1>
+  <p class="lead">新人教育も、契約後のご案内も、営業資料も。いつも口で伝えている内容を、スマホで見られる1本の説明動画にまとめます。</p>
+  <div class="price-tag"><strong>3,000<small>円〜</small></strong><span>60秒以内・台本と素材をご支給の場合<br>図解・字幕・男女のAI音声つき</span></div>
+  <div class="actions">
+   <a class="btn ink" href="#samples">自社に近い制作例を見る<span aria-hidden="true">↓</span></a>
+   <a class="btn line" href="#brief">依頼内容を整理する</a>
+  </div>
+ </div>
+ <div class="stage">
+  <div class="doc" aria-hidden="true"><i class="t"></i><i></i><i class="m" style="width:86%"></i><i style="width:72%"></i><b></b><i style="width:90%"></i><i style="width:64%"></i><i class="m" style="width:78%"></i><i style="width:55%"></i></div>
+  <button type="button" class="phone p1" data-open="08s" aria-label="お客様への案内の制作例を再生（不動産・入居の手続き案内）"><img src="p/08s.jpg" alt="" width="270" height="480"><span class="ptag">お客様への案内</span></button>
+  <button type="button" class="phone p2" data-open="07s" aria-label="新人教育の制作例を再生（飲食店・新人スタッフ初日ガイド）"><img src="p/07s.jpg" alt="" width="270" height="480"><span class="pplay" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z"/></svg></span><span class="ptag">新人・スポットバイト教育</span></button>
+  <button type="button" class="phone p3" data-open="05" aria-label="営業・事業説明の制作例を再生（業務改善サービスの提案）"><img src="p/05.jpg" alt="" width="270" height="480"><span class="ptag">営業・事業説明</span></button>
+  <p class="stage-note">押すと再生します／すべて自主制作の見本です</p>
  </div>
 </section>
 
-<section class="wrap gallery" id="samples">
- <div class="ghead">
-  <h2>見本<small id="count"></small></h2>
-  <div class="tabs" role="group" aria-label="種類で絞り込む">
-   <button class="tab" data-f="all" aria-pressed="true">すべて<span></span></button>
-   <button class="tab" data-f="図解" aria-pressed="false">図解<span></span></button>
-   <button class="tab" data-f="写真" aria-pressed="false">写真<span></span></button>
+<section class="wrap sec" id="uses-sec" aria-labelledby="use-title">
+ <div class="head"><h2 id="use-title">どの説明を、動画にしますか？</h2><p>業種ではなく、毎日くり返している説明から選んでください。</p></div>
+ <div class="use-grid" id="uses"></div>
+</section>
+
+<section class="wrap sec" id="samples" aria-labelledby="samples-title">
+ <div class="head"><h2 id="samples-title">実際の動画で、仕上がりを確かめる。</h2><p>近い用途を選び、長さ・雰囲気・声を確かめてください。</p></div>
+ <div class="binder">
+  <div class="tabs" role="group" aria-label="用途で絞り込む" id="filters"></div>
+  <div class="sheet">
+   <div class="sheet-bar">
+    <p id="result-count" aria-live="polite"></p>
+    <label class="style-sel">表現<select id="style-filter"><option value="all">すべて</option><option value="写真">写真で説明</option><option value="図解">図解・画面で説明</option></select></label>
+   </div>
+   <div class="video-grid" id="video-grid"></div>
+   <noscript><p>制作例の一覧を表示するにはJavaScriptを有効にしてください。</p></noscript>
+   <p class="sheet-note">すべて自主制作の見本です。実在企業の導入実績や効果を示すものではありません。写真の見本にはAIで作った写真を含みます。</p>
   </div>
  </div>
- <div class="sheet"><div class="grid" id="grid"></div></div>
+</section>
+
+<section class="wrap sec" id="impact" aria-labelledby="impact-title">
+ <div class="head"><h2 id="impact-title">動画を1本作ると、毎月何時間あく？</h2><p>説明にかかっている時間を、自社の条件で試算できます。</p></div>
+ <div class="calc">
+  <div class="calc-in">
+   <p class="mini">条件の例</p>
+   <div class="presets" id="presets" aria-label="試算の条件例"></div>
+   <div class="fields">
+    <label>今の説明時間<span class="u">分／回</span><input id="minutes" type="number" inputmode="decimal" min="0" max="180" step="0.5" value="10"></label>
+    <label>動画を見せた後の補足時間<span class="u">分／回</span><input id="after" type="number" inputmode="decimal" min="0" max="180" step="0.5" value="2"></label>
+    <label>1か月の説明回数<span class="u">回</span><input id="count" type="number" inputmode="numeric" min="0" max="100000" step="1" value="50"></label>
+    <label>担当者の時間単価<span class="u">円／時</span><input id="wage" type="number" inputmode="numeric" min="0" max="100000" step="100" value="2500"></label>
+    <label class="wide">動画の制作費<span class="u">円</span><input id="fee" type="number" inputmode="numeric" min="0" max="10000000" step="100" value="5000"></label>
+   </div>
+   <p class="warn" id="calc-warning" aria-live="polite"></p>
+  </div>
+  <div class="calc-out" aria-live="polite">
+   <p class="mini">1か月にあく説明時間</p>
+   <div class="big"><span id="saved-hours">6.7</span><small>時間</small></div>
+   <div class="bars">
+    <div class="row"><span>今</span><div class="bar"><i id="before-bar"></i></div><strong id="before-hours"></strong></div>
+    <div class="row"><span>動画あり</span><div class="bar after"><i id="after-bar"></i></div><strong id="after-hours"></strong></div>
+   </div>
+   <div class="metrics">
+    <div><span>人件費に換算すると（月）</span><strong id="saved-money"></strong></div>
+    <div><span>制作費を時間の価値で回収するまで</span><strong id="payback"></strong></div>
+   </div>
+   <p class="fine">入力した条件にもとづく試算です。実際の支出の減少や効果を約束するものではありません。視聴されない場合や、内容の更新にかかる手間は含みません。</p>
+  </div>
+ </div>
+</section>
+
+<section class="wrap sec" id="pricing" aria-labelledby="price-title">
+ <div class="head"><h2 id="price-title">必要な説明だけ、手ごろな価格で。</h2><p>1本・1テーマから。内容と素材をうかがって、正式にお見積もりします。</p></div>
+ <div class="prices">
+  <article class="price">
+   <p class="plan">ライト</p>
+   <p class="yen">3,000<small>円〜</small></p>
+   <p class="scope">60秒以内／今ある説明文を動画に</p>
+   <ul><li>台本・素材をご支給</li><li>共通デザイン・字幕・AI音声</li><li>軽い修正1回</li></ul>
+   <button class="btn line full" data-plan="ライト（60秒以内）">このプランで依頼を準備</button>
+  </article>
+  <article class="price pick">
+   <p class="plan">スタンダード<span class="rec">おすすめ</span></p>
+   <p class="yen">5,000<small>円〜</small></p>
+   <p class="scope">120秒以内／資料から構成を整理</p>
+   <ul><li>1テーマの構成・台本の整理</li><li>図解・字幕・男女のAI音声から選択</li><li>軽い修正1回</li></ul>
+   <button class="btn ink full" data-plan="スタンダード（120秒以内）">このプランで依頼を準備</button>
+  </article>
+  <article class="price">
+   <p class="plan">シリーズ・個別見積もり</p>
+   <p class="yen ask">要相談</p>
+   <p class="scope">複数本・長尺・専用デザイン</p>
+   <ul><li>研修やよくある質問をテーマ別に</li><li>商品別・店舗別の共通デザイン</li><li>横型・多言語・追加の修正</li></ul>
+   <button class="btn line full" data-plan="シリーズ・個別見積もり">まとめて依頼を準備</button>
+  </article>
+ </div>
+ <p class="fine center">料金は目安です。出品先の最低価格と正式なお見積もりを優先します。特別な演出・撮影・素材の購入・台本の全面変更は別途。納期は内容が決まってから3〜5日が目安です。</p>
+</section>
+
+<section class="wrap sec" id="flow" aria-labelledby="flow-title">
+ <div class="head"><h2 id="flow-title">ご用意いただくのは、いつもの説明内容。</h2><p>台本ができていなくても、伝えたいことがあればご相談いただけます。</p></div>
+ <ol class="flow">
+  <li><h3>資料・説明内容を共有</h3><p>PDF、文章、写真、操作画面など。伝えたい相手と内容を確かめます。</p></li>
+  <li><h3>構成と見積もりを確認</h3><p>動画の用途、長さ、見せ方、費用、納期を決めます。</p></li>
+  <li><h3>制作・内容の確認</h3><p>字幕と音声をつけて制作。事実や手順に誤りがないか確かめていただきます。</p></li>
+  <li><h3>MP4で納品</h3><p>スマホ、社内共有、店頭など、目的に合わせてお使いください。</p></li>
+ </ol>
+</section>
+
+<section class="wrap sec" id="brief" aria-labelledby="brief-title">
+ <div class="brief">
+  <div class="brief-l">
+   <h2 id="brief-title">「こんな動画がほしい」を、<br>そのまま相談できる文章に。</h2>
+   <p>下の項目を選ぶと、見積もり相談で使える文章ができます。入力した内容は送信も保存もされません。</p>
+   <div class="tip"><strong>資料が未完成でも大丈夫です。</strong><p>ふだんの説明文、箇条書き、今あるマニュアル、参考にしたい動画などをご用意ください。個人情報や社外秘の内容は、ここに入力しないでください。</p></div>
+  </div>
+  <div class="brief-r">
+   <div class="fields">
+    <label>用途<select id="brief-use"><option>新人教育・研修</option><option>お客様への案内</option><option>営業・事業説明</option><option>商品・操作説明</option><option>その他</option></select></label>
+    <label>希望のプラン<select id="brief-plan"><option>未定・相談したい</option><option>ライト（60秒以内）</option><option>スタンダード（120秒以内）</option><option>シリーズ・個別見積もり</option></select></label>
+    <label>参考にした制作例<select id="brief-sample"><option value="">指定なし</option></select></label>
+    <label>ナレーション<select id="brief-voice"><option>相談したい</option><option>女性のAI音声</option><option>男性のAI音声</option><option>音声なし</option></select></label>
+    <label class="wide">伝えたい相手・説明の内容（任意）<textarea id="brief-note" maxlength="1000" rows="3" placeholder="例：初めて勤務するスタッフに、入店から配膳までの流れを説明したい"></textarea></label>
+   </div>
+   <label class="out-l" for="brief-output">見積もり相談に貼る文章</label>
+   <textarea id="brief-output" readonly rows="7"></textarea>
+   <div class="actions">
+    <button type="button" id="copy-brief" class="btn ink">依頼文をコピー</button>
+    <a data-listing class="btn line" hidden>ココナラのサービスを見る ↗</a>
+   </div>
+   <p id="copy-status" class="fine" aria-live="polite"></p>
+   <p class="fine" id="listing-note">ご依頼・お見積もりの相談は出品サービスの中で行ってください。このページでは注文を受け付けていません。</p>
+  </div>
+ </div>
+</section>
+
+<section class="wrap sec" id="faq" aria-labelledby="faq-title">
+ <div class="head"><h2 id="faq-title">よくある質問</h2></div>
+ <div class="faq">
+  <details><summary>何を送れば作ってもらえますか？</summary><p>伝えたい内容、見せる相手、動画の目的をお知らせください。今ある資料や箇条書き、権利をお持ちの写真・ロゴなどがあると作りやすくなります。</p></details>
+  <details><summary>会社名や店舗名、ロゴを入れられますか？</summary><p>入れられます。使用の許可がある素材をご支給ください。ブランドの色や今の資料の雰囲気に合わせます。</p></details>
+  <details><summary>撮影やAI音声はどうなりますか？</summary><p>基本は撮影なしで作ります。写真、図解、画面の素材を使います。ナレーションは男女のAI音声から選べます。</p></details>
+  <details><summary>修正と納期の目安は？</summary><p>基本プランは軽い修正1回、内容が決まってから3〜5日が目安です。内容の追加・大きな変更・複数本は、事前にご相談ください。</p></details>
+  <details><summary>業務マニュアルや金融・不動産の説明も頼めますか？</summary><p>ご提供の資料のうち、共通の説明部分を動画にします。法律で決められた説明、投資の勧誘にあたるかの判断、専門的な助言、実地研修の代わりは行いません。公開の前に、責任者の方が内容を確かめてください。</p></details>
+  <details><summary>制作例と同じ雰囲気にできますか？</summary><p>参考にした制作例をお知らせください。写真・図解・画面の見せ方を用途に合わせて調整します。まったく同じ映像や、費用のかかる演出は個別にお見積もりします。</p></details>
+ </div>
 </section>
 </main>
 
-<footer class="wrap">
- <p>見本はすべて自主制作です。会社名・店舗名・画面・数字は架空のものです。</p>
- <p>音声：VOICEVOX:四国めたん／VOICEVOX:玄野武宏</p>
- <p>写真の見本の場面画像はAIで作ったもので、実在の店舗・人物ではありません。</p>
-</footer>
-
-<dialog id="dlg" aria-label="動画を再生">
- <div class="pl">
-  <video id="pv" controls playsinline></video>
-  <div class="info">
-   <span class="use" id="pu"></span>
-   <h3 id="pt"></h3>
-   <p id="ph"></p>
-   <dl><dt>長さ</dt><dd id="pd"></dd><dt>構成</dt><dd id="pk"></dd><dt>声</dt><dd id="pvo"></dd></dl>
-   <div class="nav"><button class="btn" id="prev">← 前の見本</button><button class="btn" id="next">次の見本 →</button></div>
+<footer class="foot">
+ <div class="wrap foot-in">
+  <div><strong>説明動画制作</strong><p>毎回の説明を、1本の動画に。</p></div>
+  <div>
+   <p>見本はすべて自主制作です。会社名・店舗名・画面・数字は架空のものです。</p>
+   <p>音声：VOICEVOX:四国めたん／VOICEVOX:玄野武宏</p>
+   <p>写真の見本にはAIで作った写真を使っています。実在の店舗・人物ではありません。</p>
+   <a data-listing hidden>ココナラのサービスページ</a>
   </div>
  </div>
- <button class="btn close" id="cls" aria-label="閉じる"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="2"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
-</dialog>
+</footer>
 
-<script>
-const V=[
- {f:"01",k:"図解",u:"操作ガイド",t:"予約管理アプリの使い方",h:"予約の確認・変更・共有を、ひとつの画面で。",d:76.7,vo:"四国めたん"},
- {f:"02",k:"図解",u:"社内研修",t:"新人研修マニュアル",h:"初出勤の流れを、短い動画で。",d:69.0,vo:"玄野武宏"},
- {f:"03",k:"図解",u:"お客様向け案内",t:"カフェのモバイル注文",h:"スマホからの注文方法を、お客様に。",d:74.2,vo:"四国めたん"},
- {f:"04",k:"図解",u:"業務手順",t:"商品の発送フロー",h:"注文から出荷までの流れを見える化。",d:73.6,vo:"玄野武宏"},
- {f:"05",k:"図解",u:"提案資料",t:"業務改善サービスの提案",h:"業務の課題と改善の道すじを、1分で。",d:68.8,vo:"玄野武宏"},
- {f:"06",k:"図解",u:"機能紹介",t:"社内AIナレッジ検索",h:"必要な情報に、すばやくたどり着く。",d:74.2,vo:"四国めたん"},
- {f:"07s",k:"写真",u:"社内研修",t:"飲食店・新人スタッフ初日ガイド",h:"毎回の初日説明を、勤務前の動画へ。",d:100.5,vo:"四国めたん"},
- {f:"08s",k:"写真",u:"お客様向け案内",t:"不動産会社・入居までの手続き案内",h:"契約後のよくある説明を、動画で一度に。",d:101.0,vo:"玄野武宏"},
- {f:"09s",k:"写真",u:"お客様向け案内",t:"飲食店・食べ放題の利用案内",h:"テーブルごとのコース説明を動画へ。",d:89.9,vo:"四国めたん"},
-];
-const mmss=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,"0")}`;
-const kind=v=>v.k==="図解"?"図とイラストで説明":"写真で説明。冒頭の問いかけと導入効果の例つき";
-const grid=document.getElementById("grid");
-V.forEach((v,i)=>{
- const b=document.createElement("button");b.className="card";b.dataset.k=v.k;
- b.setAttribute("aria-label",`${v.t}を再生（${mmss(v.d)}）`);
- b.innerHTML=`<div class="thumb"><img src="p/${v.f}.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z"/></svg></span><span class="dur">${mmss(v.d)}</span></div>
- <span class="use ${v.k==="図解"?"z":"s"}">${v.u}</span><h3>${v.t}</h3><p>${v.h}</p>`;
- b.onclick=()=>open(i);grid.append(b);
-});
-// 絞り込み
-const tabs=[...document.querySelectorAll(".tab")];
-const cnt=f=>V.filter(v=>f==="all"||v.k===f).length;
-tabs.forEach(t=>{t.querySelector("span").textContent=cnt(t.dataset.f);
- t.onclick=()=>{tabs.forEach(x=>x.setAttribute("aria-pressed",x===t));
-  grid.querySelectorAll(".card").forEach(c=>c.hidden=!(t.dataset.f==="all"||c.dataset.k===t.dataset.f));
-  document.getElementById("count").textContent=cnt(t.dataset.f)+"本";}});
-document.getElementById("count").textContent=V.length+"本";
-// 再生
-const dlg=document.getElementById("dlg"),pv=document.getElementById("pv");let cur=0;
-function visible(){return V.map((v,i)=>i).filter(i=>!grid.children[i].hidden)}
-function open(i){cur=i;const v=V[i];
- pv.src=`v/${v.f}.mp4`;pv.poster=`p/${v.f}.jpg`;
- pu.textContent=v.u;pu.className="use "+(v.k==="図解"?"z":"s");pt.textContent=v.t;ph.textContent=v.h;
- pd.textContent=mmss(v.d);pk.textContent=kind(v);pvo.textContent="VOICEVOX:"+v.vo;
- if(!dlg.open)dlg.showModal();pv.play().catch(()=>{});}
-function step(n){const l=visible();open(l[(l.indexOf(cur)+n+l.length)%l.length])}
-prev.onclick=()=>step(-1);next.onclick=()=>step(1);
-cls.onclick=()=>dlg.close();
-dlg.addEventListener("close",()=>{pv.pause();pv.removeAttribute("src");pv.load();grid.children[cur].focus()});
-dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.classList.contains("pl"))dlg.close()});
-dlg.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
-// 動きを減らす設定ではループを止める
-if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll(".stage video").forEach(v=>{v.removeAttribute("autoplay");v.pause()});
-</script>
+<nav class="mbar" aria-label="すばやく移動"><a href="#samples">制作例を見る</a><a class="go" href="#brief">依頼の準備</a></nav>
+
+<dialog id="player" aria-labelledby="player-title">
+ <div class="pl">
+  <div class="vf"><video id="video" controls playsinline preload="metadata"></video><p id="video-error" hidden>動画を読み込めませんでした。通信状況を確かめて、もう一度お試しください。</p></div>
+  <div class="pinfo">
+   <p class="ptagline" id="player-tag"></p>
+   <h2 id="player-title"></h2>
+   <p id="player-desc"></p>
+   <dl>
+    <dt>だれに見せる？</dt><dd id="player-audience"></dd>
+    <dt>いつ見せる？</dt><dd id="player-when"></dd>
+    <dt>期待できること</dt><dd id="player-benefit"></dd>
+    <dt>長さ・声</dt><dd id="player-meta"></dd>
+   </dl>
+   <button id="similar" class="btn marker full">この動画に近い内容で依頼を準備</button>
+   <div class="pnav"><button id="prev" class="btn ghost">← 前の動画</button><button id="next" class="btn ghost">次の動画 →</button></div>
+   <p class="fine">自主制作の見本です。</p>
+  </div>
+ </div>
+ <button id="close-player" class="btn ghost close" aria-label="動画を閉じる"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
+</dialog>
 </body>
 </html>
