@@ -39,7 +39,7 @@ footer p{margin:4px 0}
 <p class="lead">イラストと図で、操作手順やサービスの流れを説明します。</p>
 <div class="grid" id="g1"></div>
 <h2>写真タイプ</h2>
-<p class="lead">現場の写真を使って、仕事の手順やお客様への案内を説明します。「提案つき」は、冒頭に問いかけ、最後に導入したときの効果の例を入れた版です。</p>
+<p class="lead">現場の写真を使って、仕事の手順やお客様への案内を説明します。冒頭の問いかけから入り、最後に導入したときの効果の例を紹介します。</p>
 <div class="grid" id="g2"></div>
 </main>
 <footer>
@@ -55,18 +55,15 @@ const V=[
  ["04","商品の発送フロー","注文から出荷までを見える化。","業務手順",1],
  ["05","業務改善サービスの提案","業務の課題を、改善につなげる。","提案資料",1],
  ["06","社内AIナレッジ検索","必要な情報に、すばやくアクセス。","機能紹介",1],
- ["07","飲食店・新人スタッフ初日ガイド","毎回の初日説明を、勤務前の動画へ。","社内研修",2],
  ["07s","飲食店・新人スタッフ初日ガイド","毎回の初日説明を、勤務前の動画へ。","社内研修",2,1],
- ["08","不動産会社・入居までの手続き案内","契約後のよくある説明を、動画で一度に。","お客様向け案内",2],
  ["08s","不動産会社・入居までの手続き案内","契約後のよくある説明を、動画で一度に。","お客様向け案内",2,1],
- ["09","飲食店・食べ放題の利用案内","各テーブルで繰り返すコース説明を動画へ。","お客様向け案内",2],
  ["09s","飲食店・食べ放題の利用案内","各テーブルで繰り返すコース説明を動画へ。","お客様向け案内",2,1],
 ];
 for(const [f,t,h,c,g,s] of V){
  const d=document.createElement("div");d.className="card";
  d.innerHTML=`<video src="v/${f}.mp4" poster="p/${f}.jpg" controls preload="none" playsinline></video>
  <div class="meta"><span class="no">${f.slice(0,2)}</span><span class="t">${t}</span><div class="h">${h}</div>
- <div class="chips"><span class="chip">${c}</span>${s?'<span class="chip s">提案つき</span>':''}</div></div>`;
+ <div class="chips"><span class="chip">${c}</span></div></div>`;
  document.getElementById("g"+g).append(d);
 }
 // 1本だけ再生（別の動画を始めたら他は止める）
