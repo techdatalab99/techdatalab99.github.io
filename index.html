@@ -4,70 +4,229 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>説明動画 サンプル集</title>
+<title>資料を、1本の説明動画に ─ 見本集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14233b;--mut:#5b6b82;--bg:#f4f6fa;--card:#fff;--ac:#e8602c}
+:root{
+ --paper:#ECEFF3; --sheet:#FFFFFF; --ink:#172235; --graphite:#5A6577; --rule:#D5DBE3;
+ --marker:#F4E04D; --mint:#9ED9C6; --peach:#F6B9A0;
+ --disp:"Dela Gothic One",sans-serif; --body:"Zen Kaku Gothic New",sans-serif; --mono:"IBM Plex Mono",monospace;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;line-height:1.7}
-header{background:var(--ink);color:#fff;padding:40px 20px 34px;text-align:center}
-header h1{margin:0;font-size:clamp(24px,5vw,34px);letter-spacing:.04em}
-header p{margin:10px auto 0;max-width:640px;color:#c9d4e6;font-size:15px}
-main{max-width:1180px;margin:0 auto;padding:10px 16px 40px}
-h2{font-size:21px;margin:34px 4px 4px}
-.lead{margin:0 4px 16px;color:var(--mut);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(20,35,59,.08)}
-.card video{width:100%;aspect-ratio:9/16;display:block;background:#000}
-.meta{padding:12px 14px 14px}
-.no{font-weight:800;color:var(--ac);margin-right:6px}
-.t{font-weight:800;font-size:16px}
-.h{color:var(--mut);font-size:13px;margin-top:2px}
-.chips{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:12px;border-radius:99px;padding:1px 10px;background:#eef1f6;color:#40506a}
-.chip.s{background:#fde9df;color:#b4441a}
-footer{max-width:1180px;margin:0 auto;padding:22px 20px 40px;color:var(--mut);font-size:13px;border-top:1px solid #dde3ec}
-footer p{margin:4px 0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+h1,h2,h3,p,dd{word-break:auto-phrase;text-wrap:pretty}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;min-height:min(760px,100vh);padding-block:56px 40px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--graphite);margin:0 0 20px}
+h1{font-family:var(--disp);font-weight:400;font-size:clamp(38px,5.6vw,68px);line-height:1.28;letter-spacing:.01em;margin:0}
+h1 .hl{position:relative;white-space:nowrap;z-index:0}
+h1 .hl::after{content:"";position:absolute;left:-.08em;right:-.08em;bottom:.06em;height:.42em;background:var(--marker);z-index:-1;border-radius:3px 8px 4px 10px;transform-origin:left;transform:scaleX(0) skewX(-8deg);animation:swipe .7s cubic-bezier(.6,0,.2,1) .5s forwards}
+@keyframes swipe{to{transform:scaleX(1) skewX(-8deg)}}
+.lead{max-width:30em;margin:28px 0 0;color:#2D3A4F;font-size:17px}
+.spec{display:flex;flex-wrap:wrap;gap:8px 20px;margin:28px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:13px;color:var(--graphite)}
+.spec li::before{content:"";display:inline-block;width:7px;height:7px;background:var(--ink);border-radius:50%;margin-right:8px;vertical-align:2px}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:36px;padding:14px 26px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border-radius:99px;transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.cta svg{width:16px;height:16px}
+
+/* 資料の紙 → スマホ */
+.stage{position:relative;height:600px;margin-right:12px}
+.doc{position:absolute;left:2%;top:6%;width:66%;height:84%;background:var(--sheet);border-radius:4px;box-shadow:0 1px 0 var(--rule),0 18px 40px rgba(23,34,53,.10);transform:rotate(-5deg);padding:34px 32px;overflow:hidden}
+.doc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;background:repeating-linear-gradient(to bottom,transparent 0 28px,var(--paper) 28px 40px);opacity:.9}
+.doc i{display:block;height:9px;border-radius:5px;background:var(--rule);margin:0 0 14px 14px}
+.doc i.t{height:16px;width:58%;background:#BFC7D2;margin-bottom:26px}
+.doc i.m{background:linear-gradient(90deg,var(--marker) 0 70%,var(--rule) 70%)}
+.doc b{display:block;width:44%;height:90px;margin:22px 0 22px 14px;border:2px dashed #BFC7D2;border-radius:8px}
+.phone{position:absolute;width:31%;aspect-ratio:9/16;border-radius:26px;background:#0F1726;padding:7px;box-shadow:0 24px 50px rgba(23,34,53,.28)}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:20px;display:block;background:#223}
+.p1{right:30%;top:16%;transform:rotate(-7deg);z-index:1}
+.p2{right:12%;top:4%;transform:rotate(2deg);z-index:3;width:34%}
+.p3{right:0;top:30%;transform:rotate(9deg);z-index:2}
+.phone{opacity:0;animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.p1{animation-delay:.15s}.p2{animation-delay:.3s}.p3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
+
+/* ---------- gallery ---------- */
+.gallery{padding-block:40px 80px}
+.ghead{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px}
+h2{font-family:var(--disp);font-weight:400;font-size:clamp(28px,3.4vw,40px);margin:0;line-height:1.3}
+h2 small{font-family:var(--mono);font-size:15px;color:var(--graphite);margin-left:12px;vertical-align:6px}
+.tabs{display:flex;gap:6px;align-self:flex-end;margin-bottom:-1px}
+.tab{font:700 15px var(--body);color:var(--ink);background:#DDE2E9;border:0;border-radius:12px 12px 0 0;padding:10px 20px 12px;cursor:pointer;transition:background .2s,transform .2s;transform:translateY(4px)}
+.tab span{font-family:var(--mono);font-weight:500;font-size:12px;margin-left:6px;color:var(--graphite)}
+.tab[aria-pressed="true"]{background:var(--sheet);transform:none}
+.tab[data-f="図解"][aria-pressed="true"]{box-shadow:inset 0 4px 0 var(--mint)}
+.tab[data-f="写真"][aria-pressed="true"]{box-shadow:inset 0 4px 0 var(--peach)}
+.tab[data-f="all"][aria-pressed="true"]{box-shadow:inset 0 4px 0 var(--ink)}
+.sheet{background:var(--sheet);border-radius:0 0 16px 16px;padding:36px 32px 40px;box-shadow:0 18px 40px rgba(23,34,53,.07)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:36px 26px}
+.card{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start}
+.card .thumb{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px var(--rule);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .25s}
+.card .play svg{width:20px;height:20px;margin-left:4px;fill:var(--ink)}
+.card .dur{position:absolute;right:10px;bottom:10px;font:500 12px var(--mono);color:#fff;background:rgba(15,23,38,.78);padding:2px 8px;border-radius:6px}
+.card:hover .thumb,.card:focus-visible .thumb{transform:translateY(-6px);box-shadow:0 0 0 1px var(--rule),0 22px 36px rgba(23,34,53,.18)}
+.card:hover .play{transform:scale(1.08)}
+.card:focus-visible{outline:none}
+.card:focus-visible .thumb{outline:3px solid var(--ink);outline-offset:4px}
+.use{display:inline-block;align-self:flex-start;margin:14px 0 2px;font-size:12px;font-weight:700;padding:1px 10px;border-radius:99px}
+.use.z{background:#E2F4EE}.use.s{background:#FDEBE3}
+.card h3{font-size:16px;font-weight:700;margin:2px 0 0;line-height:1.5}
+.card p{font-size:13px;color:var(--graphite);margin:4px 0 0;line-height:1.6}
+.card[hidden]{display:none}
+
+/* ---------- player ---------- */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:#fff}
+dialog::backdrop{background:rgba(15,23,38,.94);backdrop-filter:blur(8px)}
+.pl{height:100%;display:grid;grid-template-columns:1fr auto minmax(260px,360px) 1fr;align-items:center;gap:32px;padding:24px}
+.pl video{grid-column:2;height:min(86vh,calc((100vw - 48px) * 16 / 9));aspect-ratio:9/16;border-radius:18px;background:#000;display:block}
+.info{grid-column:3}
+.info .use{color:var(--ink)}
+.info h3{font-weight:700;font-size:24px;line-height:1.5;margin:10px 0 8px}
+.info p{color:#C9D2DF;margin:0 0 18px;font-size:15px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:13px;color:#C9D2DF;margin:0}
+.info dt{font-family:var(--mono);color:#8A97AB}
+.info dd{margin:0}
+.nav{display:flex;gap:10px;margin-top:26px}
+.btn{font:700 14px var(--body);color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:9px 18px;cursor:pointer}
+.btn:hover{background:rgba(255,255,255,.2)}
+.close{position:fixed;top:18px;right:18px;width:46px;height:46px;padding:0;display:grid;place-items:center}
+.close svg{width:18px;height:18px}
+
+footer{border-top:1px solid var(--rule);padding-block:28px 48px;color:var(--graphite);font-size:13px}
+footer p{margin:2px 0}
+
+@media (max-width:900px){
+ .hero{grid-template-columns:1fr;min-height:0;padding-top:40px}
+ .stage{height:460px;max-width:520px;width:100%;margin:0 auto}
+ .pl{grid-template-columns:1fr;grid-auto-rows:auto;align-content:center;justify-items:center;gap:16px;padding:64px 16px 24px;overflow:auto}
+ .pl video{grid-column:1;height:min(62vh,calc((100vw - 32px) * 16 / 9))}
+ .info{grid-column:1;width:100%;max-width:420px}
+ .info h3{font-size:20px;margin:6px 0}
+ .info p,.info dl{display:none}
+ .nav{margin-top:10px}
+}
+@media (max-width:600px){
+ .wrap{padding:0 16px}
+ .stage{height:380px}
+ .sheet{padding:24px 14px 28px;border-radius:0 0 12px 12px}
+ .grid{grid-template-columns:1fr 1fr;gap:26px 14px}
+ .tab{padding:8px 13px 10px;font-size:14px}
+ .card .play{width:46px;height:46px;margin:-23px 0 0 -23px}
+ .card p{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
+ html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
-<header>
-<h1>説明動画 サンプル集</h1>
-<p>資料や手順を、図解つきの短い縦型動画にまとめたサンプルです。<br>再生ボタンを押すと、その場で音声つきで再生できます。</p>
-</header>
 <main>
-<h2>図解タイプ</h2>
-<p class="lead">イラストと図で、操作手順やサービスの流れを説明します。</p>
-<div class="grid" id="g1"></div>
-<h2>写真タイプ</h2>
-<p class="lead">現場の写真を使って、仕事の手順やお客様への案内を説明します。冒頭の問いかけから入り、最後に導入したときの効果の例を紹介します。</p>
-<div class="grid" id="g2"></div>
+<section class="wrap hero">
+ <div>
+  <p class="eyebrow">資料から作る、縦型の説明動画</p>
+  <h1>毎回の説明を、<br><span class="hl">1本の動画</span>に。</h1>
+  <p class="lead">操作マニュアル、研修資料、お客様への案内。いつも口で説明している内容を、図解と字幕、ナレーションつきの短い動画にまとめます。</p>
+  <ul class="spec"><li>縦型 9:16</li><li>60〜120秒</li><li>字幕・ナレーションつき</li></ul>
+  <a class="cta" href="#samples">見本を見る<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5"/></svg></a>
+ </div>
+ <div class="stage" aria-hidden="true">
+  <div class="doc"><i class="t"></i><i></i><i class="m" style="width:86%"></i><i style="width:72%"></i><b></b><i style="width:90%"></i><i style="width:64%"></i><i class="m" style="width:78%"></i><i style="width:55%"></i></div>
+  <div class="phone p1"><video src="loop/04.mp4" muted autoplay loop playsinline></video></div>
+  <div class="phone p2"><video src="loop/07s.mp4" muted autoplay loop playsinline></video></div>
+  <div class="phone p3"><video src="loop/01.mp4" muted autoplay loop playsinline></video></div>
+ </div>
+</section>
+
+<section class="wrap gallery" id="samples">
+ <div class="ghead">
+  <h2>見本<small id="count"></small></h2>
+  <div class="tabs" role="group" aria-label="種類で絞り込む">
+   <button class="tab" data-f="all" aria-pressed="true">すべて<span></span></button>
+   <button class="tab" data-f="図解" aria-pressed="false">図解<span></span></button>
+   <button class="tab" data-f="写真" aria-pressed="false">写真<span></span></button>
+  </div>
+ </div>
+ <div class="sheet"><div class="grid" id="grid"></div></div>
+</section>
 </main>
-<footer>
-<p>すべて自主制作のサンプルです。会社名・店舗名・画面・数字は架空のものです。</p>
-<p>音声：VOICEVOX:四国めたん／VOICEVOX:玄野武宏</p>
-<p>写真タイプの場面の画像はAIで作ったもので、実在の店舗・人物ではありません。</p>
+
+<footer class="wrap">
+ <p>見本はすべて自主制作です。会社名・店舗名・画面・数字は架空のものです。</p>
+ <p>音声：VOICEVOX:四国めたん／VOICEVOX:玄野武宏</p>
+ <p>写真の見本の場面画像はAIで作ったもので、実在の店舗・人物ではありません。</p>
 </footer>
+
+<dialog id="dlg" aria-label="動画を再生">
+ <div class="pl">
+  <video id="pv" controls playsinline></video>
+  <div class="info">
+   <span class="use" id="pu"></span>
+   <h3 id="pt"></h3>
+   <p id="ph"></p>
+   <dl><dt>長さ</dt><dd id="pd"></dd><dt>構成</dt><dd id="pk"></dd><dt>声</dt><dd id="pvo"></dd></dl>
+   <div class="nav"><button class="btn" id="prev">← 前の見本</button><button class="btn" id="next">次の見本 →</button></div>
+  </div>
+ </div>
+ <button class="btn close" id="cls" aria-label="閉じる"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="2"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
+</dialog>
+
 <script>
 const V=[
- ["01","予約管理アプリ","予約を、ひとつの画面で。","操作ガイド",1],
- ["02","新人研修マニュアル","初出勤の流れを、短い動画で。","社内研修",1],
- ["03","カフェのモバイル注文","待ち時間を、もっと心地よく。","お客様向け案内",1],
- ["04","商品の発送フロー","注文から出荷までを見える化。","業務手順",1],
- ["05","業務改善サービスの提案","業務の課題を、改善につなげる。","提案資料",1],
- ["06","社内AIナレッジ検索","必要な情報に、すばやくアクセス。","機能紹介",1],
- ["07s","飲食店・新人スタッフ初日ガイド","毎回の初日説明を、勤務前の動画へ。","社内研修",2,1],
- ["08s","不動産会社・入居までの手続き案内","契約後のよくある説明を、動画で一度に。","お客様向け案内",2,1],
- ["09s","飲食店・食べ放題の利用案内","各テーブルで繰り返すコース説明を動画へ。","お客様向け案内",2,1],
+ {f:"01",k:"図解",u:"操作ガイド",t:"予約管理アプリの使い方",h:"予約の確認・変更・共有を、ひとつの画面で。",d:76.7,vo:"四国めたん"},
+ {f:"02",k:"図解",u:"社内研修",t:"新人研修マニュアル",h:"初出勤の流れを、短い動画で。",d:69.0,vo:"玄野武宏"},
+ {f:"03",k:"図解",u:"お客様向け案内",t:"カフェのモバイル注文",h:"スマホからの注文方法を、お客様に。",d:74.2,vo:"四国めたん"},
+ {f:"04",k:"図解",u:"業務手順",t:"商品の発送フロー",h:"注文から出荷までの流れを見える化。",d:73.6,vo:"玄野武宏"},
+ {f:"05",k:"図解",u:"提案資料",t:"業務改善サービスの提案",h:"業務の課題と改善の道すじを、1分で。",d:68.8,vo:"玄野武宏"},
+ {f:"06",k:"図解",u:"機能紹介",t:"社内AIナレッジ検索",h:"必要な情報に、すばやくたどり着く。",d:74.2,vo:"四国めたん"},
+ {f:"07s",k:"写真",u:"社内研修",t:"飲食店・新人スタッフ初日ガイド",h:"毎回の初日説明を、勤務前の動画へ。",d:100.5,vo:"四国めたん"},
+ {f:"08s",k:"写真",u:"お客様向け案内",t:"不動産会社・入居までの手続き案内",h:"契約後のよくある説明を、動画で一度に。",d:101.0,vo:"玄野武宏"},
+ {f:"09s",k:"写真",u:"お客様向け案内",t:"飲食店・食べ放題の利用案内",h:"テーブルごとのコース説明を動画へ。",d:89.9,vo:"四国めたん"},
 ];
-for(const [f,t,h,c,g,s] of V){
- const d=document.createElement("div");d.className="card";
- d.innerHTML=`<video src="v/${f}.mp4" poster="p/${f}.jpg" controls preload="none" playsinline></video>
- <div class="meta"><span class="no">${f.slice(0,2)}</span><span class="t">${t}</span><div class="h">${h}</div>
- <div class="chips"><span class="chip">${c}</span></div></div>`;
- document.getElementById("g"+g).append(d);
-}
-// 1本だけ再生（別の動画を始めたら他は止める）
-document.addEventListener("play",e=>document.querySelectorAll("video").forEach(v=>v!==e.target&&v.pause()),true);
+const mmss=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,"0")}`;
+const kind=v=>v.k==="図解"?"図とイラストで説明":"写真で説明。冒頭の問いかけと導入効果の例つき";
+const grid=document.getElementById("grid");
+V.forEach((v,i)=>{
+ const b=document.createElement("button");b.className="card";b.dataset.k=v.k;
+ b.setAttribute("aria-label",`${v.t}を再生（${mmss(v.d)}）`);
+ b.innerHTML=`<div class="thumb"><img src="p/${v.f}.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z"/></svg></span><span class="dur">${mmss(v.d)}</span></div>
+ <span class="use ${v.k==="図解"?"z":"s"}">${v.u}</span><h3>${v.t}</h3><p>${v.h}</p>`;
+ b.onclick=()=>open(i);grid.append(b);
+});
+// 絞り込み
+const tabs=[...document.querySelectorAll(".tab")];
+const cnt=f=>V.filter(v=>f==="all"||v.k===f).length;
+tabs.forEach(t=>{t.querySelector("span").textContent=cnt(t.dataset.f);
+ t.onclick=()=>{tabs.forEach(x=>x.setAttribute("aria-pressed",x===t));
+  grid.querySelectorAll(".card").forEach(c=>c.hidden=!(t.dataset.f==="all"||c.dataset.k===t.dataset.f));
+  document.getElementById("count").textContent=cnt(t.dataset.f)+"本";}});
+document.getElementById("count").textContent=V.length+"本";
+// 再生
+const dlg=document.getElementById("dlg"),pv=document.getElementById("pv");let cur=0;
+function visible(){return V.map((v,i)=>i).filter(i=>!grid.children[i].hidden)}
+function open(i){cur=i;const v=V[i];
+ pv.src=`v/${v.f}.mp4`;pv.poster=`p/${v.f}.jpg`;
+ pu.textContent=v.u;pu.className="use "+(v.k==="図解"?"z":"s");pt.textContent=v.t;ph.textContent=v.h;
+ pd.textContent=mmss(v.d);pk.textContent=kind(v);pvo.textContent="VOICEVOX:"+v.vo;
+ if(!dlg.open)dlg.showModal();pv.play().catch(()=>{});}
+function step(n){const l=visible();open(l[(l.indexOf(cur)+n+l.length)%l.length])}
+prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+cls.onclick=()=>dlg.close();
+dlg.addEventListener("close",()=>{pv.pause();pv.removeAttribute("src");pv.load();grid.children[cur].focus()});
+dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.classList.contains("pl"))dlg.close()});
+dlg.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+// 動きを減らす設定ではループを止める
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll(".stage video").forEach(v=>{v.removeAttribute("autoplay");v.pause()});
 </script>
 </body>
 </html>
