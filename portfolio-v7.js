@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  const works = (window.WORKS || []).slice().sort((a, b) => a.rank - b.rank);
+  const rk = w => (Number.isFinite(w.rank) ? w.rank : 1e9);
+  const works = (window.WORKS || []).slice().sort((a, b) => rk(a) - rk(b) || String(a.number).localeCompare(String(b.number)));
   const $ = id => document.getElementById(id);
   const grid = $('grid'), dlg = $('player'), video = $('pl-video');
   const native = typeof dlg.showModal === 'function';
@@ -39,7 +40,7 @@
     const copy = el('button', 'copy', '番号と題名をコピー'); copy.type = 'button';
     copy.setAttribute('aria-label', `${label(w)} をコピー`);
     copy.addEventListener('click', () => copyText(label(w)));
-    body.append(el('span', 'use', w.use_label), h3, el('p', 'scene', w.when), meta, copy);
+    body.append(el('span', 'use', w.use_label), h3, el('p', 'scene', w.card_benefit || w.when), meta, copy);
     card.append(bar, thumb, body);
     li.append(card); grid.append(li);
   });
@@ -85,10 +86,11 @@
   function afterClose() {
     document.body.classList.remove('modal-open');
     hideFallback();
-    window.scrollTo(0, scrollY);
-    // 前後移動したときは、最後に見た作品のボタンへ戻る
+    // 前後移動したときは、最後に見た作品のボタンへ戻る。位置はフォーカスの後で戻す（標準のフォーカス復帰で画面が動くため）
     const target = grid.querySelectorAll('.open')[cur] || opener;
     if (target) target.focus({ preventScroll: true });
+    window.scrollTo(0, scrollY);
+    requestAnimationFrame(() => window.scrollTo(0, scrollY));
   }
   dlg.addEventListener('close', () => { unload(); afterClose(); });
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
@@ -102,7 +104,7 @@
 
   // コピー（失敗時は選択済みの入力欄で手動コピー）
   const toast = $('toast'); let toastTimer;
-  function notify(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('on'), 2200); }
+  function notify(msg) { (dlg.open ? dlg : document.body).append(toast); toast.textContent = msg; toast.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('on'), 2200); }
   async function copyText(text) {
     try {
       if (!navigator.clipboard || !window.isSecureContext) throw new Error('no clipboard');
@@ -115,6 +117,6 @@
     (dlg.open ? dlg : document.body).append(fb); // モーダル中は再生画面の中に出す
     fbText.value = text; fb.hidden = false; fbText.focus(); fbText.select();
   }
-  function hideFallback() { fb.hidden = true; document.body.append(fb); }
+  function hideFallback() { fb.hidden = true; document.body.append(fb, toast); }
   $('copy-close').addEventListener('click', hideFallback);
 })();
