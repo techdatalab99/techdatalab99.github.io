@@ -10,98 +10,104 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="portfolio-v7.css?v=12">
+<link rel="stylesheet" href="portfolio-v7.css?v=13">
 </head>
 <body>
 <header class="site-head">
   <div class="wrap head-row">
-    <p class="brand">説明動画 <span>PORTFOLIO</span></p>
-    <p class="badge">自主制作サンプル</p>
+    <p class="brand" data-i="brand">説明動画 <span>PORTFOLIO</span></p>
+    <div class="head-r">
+      <p class="badge" data-i="badge">自主制作サンプル</p>
+      <div class="lang" role="group" aria-label="Language / 言語">
+        <button type="button" data-lang="ja" lang="ja" aria-pressed="true">日本語</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
   </div>
 </header>
 
 <main>
   <section class="intro wrap" aria-labelledby="page-title">
-    <h1 id="page-title">毎回の説明を、<wbr>1本の動画に。</h1>
-    <p class="lead">新人が来るたびに行う研修。お客様ごとに繰り返すご案内。商談のたびに説明するサービス資料。購入後に寄せられる商品の使い方の質問。そんな日常の説明業務を動画で伝える制作サンプルです。イベント告知や商品広告の短い映像も掲載しています。</p>
-    <p class="spec" id="spec">全<span class="num" id="spec-count">18</span>作品 ／ 5ジャンル ／ 縦型9:16 ／ 約1〜2分 ／ 男女のAIナレーション（告知・広告PVはBGMのみ）</p>
+    <h1 id="page-title" data-i="h1">毎回の説明を、<wbr>1本の動画に。</h1>
+    <p class="lead" data-i="lead">新人が来るたびに行う研修。お客様ごとに繰り返すご案内。商談のたびに説明するサービス資料。購入後に寄せられる商品の使い方の質問。そんな日常の説明業務を動画で伝える制作サンプルです。イベント告知や商品広告の短い映像も掲載しています。</p>
+    <p class="spec" id="spec" data-i="spec">全<span class="num" id="spec-count">18</span>作品 ／ 5ジャンル ／ 縦型9:16 ／ 約1〜2分 ／ 男女のAIナレーション（告知・広告PVはBGMのみ）</p>
   </section>
 
   <section class="reel wrap" aria-labelledby="reel-title">
-    <h2 id="reel-title">まずは紹介動画から</h2>
-    <p class="hint">60秒のダイジェストと、作例5本の全編を、横長の画面でご覧いただけます。</p>
+    <h2 id="reel-title" data-i="reelTitle">まずは紹介動画から</h2>
+    <p class="hint" data-i="reelHint">60秒のダイジェストと、作例5本の全編を、横長の画面でご覧いただけます。</p>
     <div class="reel-grid">
-      <figure><video controls preload="none" poster="p/wide_showreel.jpg" src="v/wide_showreel.mp4"></video><figcaption><b>60秒ダイジェスト</b>5つの作例を、男女のAIナレーションつきでまとめています。</figcaption></figure>
-      <figure><video controls preload="none" poster="p/wide_07.jpg" src="v/wide_07.mp4"></video><figcaption><b>No.07　飲食店・新人アルバイト研修</b>出勤から身支度、基本業務までを初日の前に案内。</figcaption></figure>
-      <figure><video controls preload="none" poster="p/wide_08.jpg" src="v/wide_08.mp4"></video><figcaption><b>No.08　不動産の入居手続き説明</b>必要書類、ライフライン、鍵の受け取りを契約後に案内。</figcaption></figure>
-      <figure><video controls preload="none" poster="p/wide_04.jpg" src="v/wide_04.mp4"></video><figcaption><b>No.04　企業向け業務マニュアル</b>注文確認から出荷までの手順を担当者間で共有。</figcaption></figure>
-      <figure><video controls preload="none" poster="p/wide_10.jpg" src="v/wide_10.mp4"></video><figcaption><b>No.10　商品の使い方説明</b>開封から設置、明るさ調整までを購入後に案内。</figcaption></figure>
-      <figure><video controls preload="none" poster="p/wide_11.jpg" src="v/wide_11.mp4"></video><figcaption><b>No.11　企業サービス紹介</b>課題、仕組み、導入の流れを商談前に共有。</figcaption></figure>
+      <figure><video controls preload="none" poster="p/wide_showreel.jpg" src="v/wide_showreel.mp4"></video><figcaption data-i="reel0"><b>60秒ダイジェスト</b>5つの作例を、男女のAIナレーションつきでまとめています。</figcaption></figure>
+      <figure><video controls preload="none" poster="p/wide_07.jpg" src="v/wide_07.mp4"></video><figcaption data-i="reel1"><b>No.07　飲食店・新人アルバイト研修</b>出勤から身支度、基本業務までを初日の前に案内。</figcaption></figure>
+      <figure><video controls preload="none" poster="p/wide_08.jpg" src="v/wide_08.mp4"></video><figcaption data-i="reel2"><b>No.08　不動産の入居手続き説明</b>必要書類、ライフライン、鍵の受け取りを契約後に案内。</figcaption></figure>
+      <figure><video controls preload="none" poster="p/wide_04.jpg" src="v/wide_04.mp4"></video><figcaption data-i="reel3"><b>No.04　企業向け業務マニュアル</b>注文確認から出荷までの手順を担当者間で共有。</figcaption></figure>
+      <figure><video controls preload="none" poster="p/wide_10.jpg" src="v/wide_10.mp4"></video><figcaption data-i="reel4"><b>No.10　商品の使い方説明</b>開封から設置、明るさ調整までを購入後に案内。</figcaption></figure>
+      <figure><video controls preload="none" poster="p/wide_11.jpg" src="v/wide_11.mp4"></video><figcaption data-i="reel5"><b>No.11　企業サービス紹介</b>課題、仕組み、導入の流れを商談前に共有。</figcaption></figure>
     </div>
-    <p class="hint-sub">自主制作の見本です（架空の内容）。写真はAIで作成したものを含みます。音声：VOICEVOX:四国めたん／VOICEVOX:玄野武宏。ダイジェストのBGMは自作の合成曲です。</p>
+    <p class="hint-sub" data-i="reelNote">自主制作の見本です（架空の内容）。写真はAIで作成したものを含みます。音声：VOICEVOX:四国めたん／VOICEVOX:玄野武宏。ダイジェストのBGMは自作の合成曲です。</p>
   </section>
 
   <section class="works wrap" aria-labelledby="works-title">
     <div class="works-head">
-      <h2 id="works-title">動画制作サンプル<span class="count">（<span id="works-count">18</span>作品）</span></h2>
-      <p class="hint">ジャンルごとに並べています。各作品の番号は固定です。動画を選ぶと、映像と活用場面を確認できます。<br><span class="hint-sub">カードの一文は想定した活用例で、導入実績ではありません。</span></p>
+      <h2 id="works-title" data-i="worksTitle">動画制作サンプル<span class="count">（<span id="works-count">18</span>作品）</span></h2>
+      <p class="hint" data-i="worksHint">ジャンルごとに並べています。各作品の番号は固定です。動画を選ぶと、映像と活用場面を確認できます。<br><span class="hint-sub">カードの一文は想定した活用例で、導入実績ではありません。</span></p>
     </div>
-    <nav class="genre-nav" id="genre-nav" aria-label="ジャンルへ移動"></nav>
+    <nav class="genre-nav" id="genre-nav" aria-label="ジャンルへ移動" data-ia="navGenre"></nav>
     <div id="grid"></div>
     <noscript><p class="noscript">作品一覧の表示にはJavaScriptを有効にしてください。</p></noscript>
-    <p class="compare"><strong>作品番号で見比べる：</strong>構成 No.08、デザイン No.05、ナレーション No.07（女性）のように、異なる作品を組み合わせて表現の参考にできます。</p>
+    <p class="compare" data-i="compare"><strong>作品番号で見比べる：</strong>構成 No.08、デザイン No.05、ナレーション No.07（女性）のように、異なる作品を組み合わせて表現の参考にできます。</p>
   </section>
 </main>
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>自主制作の閲覧専用ポートフォリオです。企業・店舗・画面・数値は架空の設定です。写真の作例にはAI生成写真を使用しています。</p>
-    <p>音声：VOICEVOX:四国めたん／VOICEVOX:玄野武宏　BGM（No.17・18）：自作の合成デモ曲</p>
-    <p>このページではお問い合わせ・注文・決済を受け付けていません。</p>
+    <p data-i="foot1">自主制作の閲覧専用ポートフォリオです。企業・店舗・画面・数値は架空の設定です。写真の作例にはAI生成写真を使用しています。</p>
+    <p data-i="foot2">音声：VOICEVOX:四国めたん／VOICEVOX:玄野武宏　BGM（No.17・18）：自作の合成デモ曲</p>
+    <p data-i="foot3">このページではお問い合わせ・注文・決済を受け付けていません。</p>
   </div>
 </footer>
 
 <dialog id="player" aria-labelledby="pl-title">
   <div class="pl">
-    <button type="button" class="pl-close" id="pl-close" aria-label="閉じる"><span aria-hidden="true">×</span><span class="pl-close-t">閉じる</span></button>
+    <button type="button" class="pl-close" id="pl-close" aria-label="閉じる" data-ia="close"><span aria-hidden="true">×</span><span class="pl-close-t" data-i="close">閉じる</span></button>
     <div class="pl-media">
       <video id="pl-video" controls playsinline preload="none"></video>
       <div class="pl-error" id="pl-error" hidden>
-        <p>動画を読み込めませんでした。通信状況を確認して、もう一度お試しください。</p>
-        <button type="button" class="btn" id="pl-retry">もう一度読み込む</button>
+        <p data-i="loadError">動画を読み込めませんでした。通信状況を確認して、もう一度お試しください。</p>
+        <button type="button" class="btn" id="pl-retry" data-i="retry">もう一度読み込む</button>
       </div>
     </div>
     <div class="pl-info">
       <p class="pl-no"><span class="no" id="pl-no"></span><span class="pl-use" id="pl-use"></span></p>
       <h2 id="pl-title"></h2>
       <dl class="pl-dl">
-        <div><dt>対象</dt><dd id="pl-audience"></dd></div>
-        <div><dt>見る場面</dt><dd id="pl-when"></dd></div>
-        <div><dt>内容</dt><dd id="pl-desc"></dd></div>
-        <div><dt>活用例</dt><dd id="pl-benefit"></dd></div>
-        <div><dt>表現</dt><dd id="pl-style"></dd></div>
-        <div><dt>声</dt><dd id="pl-voice"></dd></div>
-        <div><dt>尺</dt><dd id="pl-time" class="num"></dd></div>
+        <div><dt data-i="dtAudience">対象</dt><dd id="pl-audience"></dd></div>
+        <div><dt data-i="dtWhen">見る場面</dt><dd id="pl-when"></dd></div>
+        <div><dt data-i="dtDesc">内容</dt><dd id="pl-desc"></dd></div>
+        <div><dt data-i="dtBenefit">活用例</dt><dd id="pl-benefit"></dd></div>
+        <div><dt data-i="dtStyle">表現</dt><dd id="pl-style"></dd></div>
+        <div><dt data-i="dtVoice">声</dt><dd id="pl-voice"></dd></div>
+        <div><dt data-i="dtTime">尺</dt><dd id="pl-time" class="num"></dd></div>
       </dl>
       <div class="pl-actions">
-        <button type="button" class="btn ghost" id="pl-copy">番号と題名をコピー</button>
+        <button type="button" class="btn ghost" id="pl-copy" data-i="copy">番号と題名をコピー</button>
       </div>
-      <nav class="pl-nav" aria-label="前後の作品">
-        <button type="button" class="btn ghost" id="pl-prev">← 前の作品</button>
-        <button type="button" class="btn ghost" id="pl-next">次の作品 →</button>
+      <nav class="pl-nav" aria-label="前後の作品" data-ia="navWorks">
+        <button type="button" class="btn ghost" id="pl-prev" data-i="prev">← 前の作品</button>
+        <button type="button" class="btn ghost" id="pl-next" data-i="next">次の作品 →</button>
       </nav>
     </div>
   </div>
 </dialog>
 
 <div class="copy-fallback" id="copy-fallback" hidden>
-  <label for="copy-text">自動でコピーできませんでした。選択済みの文字をコピーしてください。</label>
+  <label for="copy-text" data-i="copyFallback">自動でコピーできませんでした。選択済みの文字をコピーしてください。</label>
   <input id="copy-text" readonly>
-  <button type="button" class="btn ghost" id="copy-close">閉じる</button>
+  <button type="button" class="btn ghost" id="copy-close" data-i="close">閉じる</button>
 </div>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
-<script src="portfolio-v7-data.js?v=12"></script>
-<script src="portfolio-v7.js?v=12"></script>
+<script src="portfolio-v7-data.js?v=13"></script>
+<script src="portfolio-v7-en.js?v=13"></script>
+<script src="portfolio-v7.js?v=13"></script>
 </body>
 </html>

@@ -16,23 +16,43 @@
   const native = typeof dlg.showModal === 'function';
   let cur = -1, opener = null, scrollY = 0;
 
+  // 言語（日本語／英語）。英語の文言は portfolio-v7-en.js。無い項目は日本語のまま出す
+  const EN = window.EN || { ui: {}, js: {}, genres: {}, map: {}, works: {} };
+  const store = { get: () => { try { return localStorage.getItem('lang'); } catch (_) { return null; } }, set: v => { try { localStorage.setItem('lang', v); } catch (_) {} } };
+  let lang = (new URLSearchParams(location.search).get('lang') || store.get()) === 'en' ? 'en' : 'ja';
+  const en = () => lang === 'en';
+  const T = (w, k) => (en() && EN.works[w.number] && EN.works[w.number][k]) || w[k];   // 作品の文言
+  const M = v => (en() && EN.map[v]) || v;                                             // 表現・声などの決まった語
+  const JA = { title: document.title, description: document.querySelector('meta[name=description]').content, ui: {}, aria: {} };
+  document.querySelectorAll('[data-i]').forEach(e => { JA.ui[e.dataset.i] = JA.ui[e.dataset.i] || e.innerHTML; });
+  document.querySelectorAll('[data-ia]').forEach(e => { JA.aria[e.dataset.ia] = e.getAttribute('aria-label'); });
+  const S = {
+    works: n => en() ? EN.js.works(n) : `${n}作品`, play: l => en() ? EN.js.play(l) : `${l} を再生`, copyOf: l => en() ? EN.js.copyOf(l) : `${l} をコピー`,
+    copied: t => en() ? EN.js.copied(t) : `コピーしました：${t}`, length: () => en() ? EN.js.length : '尺', other: () => en() ? EN.js.other : 'その他',
+    copy: () => en() ? EN.ui.copy : JA.ui.copy,
+  };
+
   // 尺：秒を四捨五入してから分秒に分ける（00:60 にならない）
   const fmt = s => { const t = Math.round(s); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
-  const longTime = s => { const t = Math.round(s); return `${Math.floor(t / 60)}分${String(t % 60).padStart(2, '0')}秒`; };
-  const label = w => `No.${w.number}｜${w.title}`;
+  const longTime = s => { const t = Math.round(s); return en() ? EN.js.time(t) : `${Math.floor(t / 60)}分${String(t % 60).padStart(2, '0')}秒`; };
+  const label = w => `No.${w.number}${en() ? EN.js.sep : '｜'}${T(w, 'title')}`;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
+  // 作品一覧を今の言語で作る（言語を切り替えたら作り直す）
+  const jump = $('genre-nav');
+  function render() {
+  const lists = {}; grid.textContent = ''; jump.textContent = '';
   $('spec-count').textContent = works.length;
   $('works-count').textContent = works.length;
 
   // ジャンルの見出し・説明・一覧と、上の「ジャンルへ移動」を作る
-  const jump = $('genre-nav'), lists = {};
-  [...GENRES, ['other', 'その他', '']].forEach(([key, name, desc]) => {
+  [...GENRES, ['other', S.other(), '']].forEach(([key, name, desc]) => {
+    if (en() && EN.genres[key]) [name, desc] = EN.genres[key];
     const n = works.filter(w => (GENRES[gi(w)] || ['other'])[0] === key).length;
     if (!n) return;
     const sec = el('section', 'genre'); sec.id = `genre-${key}`; sec.setAttribute('aria-labelledby', `genre-${key}-h`);
     const h3 = el('h3', 'genre-h', name); h3.id = `genre-${key}-h`;
-    h3.append(el('span', 'count', `${n}作品`));
+    h3.append(el('span', 'count', S.works(n)));
     sec.append(h3);
     if (desc) sec.append(el('p', 'genre-d', desc));
     lists[key] = el('ul', 'grid'); sec.append(lists[key]); grid.append(sec);
@@ -45,7 +65,7 @@
     const card = el('article', 'card');
     const bar = el('div', 'bar');
     bar.append(el('span', 'no', `No.${w.number}`));
-    const time = el('span', 'time', fmt(w.seconds)); time.setAttribute('aria-label', `尺 ${longTime(w.seconds)}`);
+    const time = el('span', 'time', fmt(w.seconds)); time.setAttribute('aria-label', `${S.length()} ${longTime(w.seconds)}`);
     bar.append(time);
     const thumb = el('div', 'thumb');
     const img = el('img');
@@ -55,30 +75,44 @@
     thumb.append(img, el('span', 'play'));
     const body = el('div', 'body');
     const h3 = el('h4');
-    const open = el('button', 'open', w.title); open.type = 'button';
-    open.setAttribute('aria-label', `${label(w)} を再生`);
+    const open = el('button', 'open', T(w, 'title')); open.type = 'button';
+    open.setAttribute('aria-label', S.play(label(w)));
     open.addEventListener('click', () => show(i, open));
     h3.append(open);
     const meta = el('p', 'meta');
-    meta.append(el('b', null, w.style), w.gender === 'BGMのみ' ? `・${w.voice}` : `・${w.gender}AI音声`);
-    const copy = el('button', 'copy', '番号と題名をコピー'); copy.type = 'button';
-    copy.setAttribute('aria-label', `${label(w)} をコピー`);
+    meta.append(el('b', null, M(w.style)), w.gender === 'BGMのみ' ? `・${M(w.voice)}` : en() ? `・${EN.js.aiVoice(M(w.gender))}` : `・${w.gender}AI音声`);
+    const copy = el('button', 'copy', S.copy()); copy.type = 'button';
+    copy.setAttribute('aria-label', S.copyOf(label(w)));
     copy.addEventListener('click', () => copyText(label(w)));
-    body.append(el('span', 'use', w.use_label), h3, el('p', 'scene', w.card_benefit || w.when), meta, copy);
+    body.append(el('span', 'use', T(w, 'use_label')), h3, el('p', 'scene', T(w, 'card_benefit') || T(w, 'when')), meta, copy);
     card.append(bar, thumb, body);
     li.append(card); lists[(GENRES[gi(w)] || ['other'])[0]].append(li);
   });
+  }
+
+  // ページの固定の文言と題名を今の言語にして、一覧を作り直す
+  function apply() {
+    document.documentElement.lang = lang;
+    document.title = en() ? EN.title : JA.title;
+    document.querySelector('meta[name=description]').content = en() ? EN.description : JA.description;
+    document.querySelectorAll('[data-i]').forEach(e => { e.innerHTML = (en() && EN.ui[e.dataset.i]) || JA.ui[e.dataset.i]; });
+    document.querySelectorAll('[data-ia]').forEach(e => e.setAttribute('aria-label', (en() && EN.ui[e.dataset.ia]) || JA.aria[e.dataset.ia]));
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    render();
+    if (dlg.open && cur >= 0) fill(works[cur]);
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; store.set(lang); apply(); }));
 
   function fill(w) {
     $('pl-no').textContent = `No.${w.number}`;
-    $('pl-use').textContent = w.use_label;
-    $('pl-title').textContent = w.title;
-    $('pl-audience').textContent = w.audience;
-    $('pl-when').textContent = w.when;
-    $('pl-desc').textContent = w.desc;
-    $('pl-benefit').textContent = w.benefit;
-    $('pl-style').textContent = w.gender === 'BGMのみ' ? `${w.style}（ナレーションなし）` : `${w.style}（字幕つき）`;
-    $('pl-voice').textContent = w.gender === 'BGMのみ' ? `${w.voice}（自作の合成デモ曲・${w.bpm} BPM）` : `${w.gender}AI音声（VOICEVOX:${w.voice}）`;
+    $('pl-use').textContent = T(w, 'use_label');
+    $('pl-title').textContent = T(w, 'title');
+    $('pl-audience').textContent = T(w, 'audience');
+    $('pl-when').textContent = T(w, 'when');
+    $('pl-desc').textContent = T(w, 'desc');
+    $('pl-benefit').textContent = T(w, 'benefit');
+    $('pl-style').textContent = M(w.style) + (w.gender === 'BGMのみ' ? (en() ? EN.js.noNarr : '（ナレーションなし）') : (en() ? EN.js.subs : '（字幕つき）'));
+    $('pl-voice').textContent = w.gender === 'BGMのみ' ? (en() ? M(w.voice) + EN.js.demo(w.bpm) : `${w.voice}（自作の合成デモ曲・${w.bpm} BPM）`) : en() ? `${EN.js.aiVoice(M(w.gender))} (VOICEVOX:${M(w.voice)})` : `${w.gender}AI音声（VOICEVOX:${w.voice}）`;
     $('pl-time').textContent = longTime(w.seconds);
     $('pl-prev').disabled = cur === 0;
     $('pl-next').disabled = cur === works.length - 1;
@@ -133,7 +167,7 @@
     try {
       if (!navigator.clipboard || !window.isSecureContext) throw new Error('no clipboard');
       await navigator.clipboard.writeText(text);
-      notify(`コピーしました：${text}`);
+      notify(S.copied(text));
     } catch (_) { showFallback(text); }
   }
   const fb = $('copy-fallback'), fbText = $('copy-text');
@@ -143,4 +177,5 @@
   }
   function hideFallback() { fb.hidden = true; document.body.append(fb, toast); }
   $('copy-close').addEventListener('click', hideFallback);
+  apply();
 })();
