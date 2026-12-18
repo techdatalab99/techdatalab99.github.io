@@ -11,9 +11,9 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7;font-weight:400}
 img,video{display:block;max-width:100%}
 button{font:inherit;color:inherit}
-h1,h2,h3,p,dl,dd,ul{margin:0}
+h1,h2,h3,h4,p,dl,dd,ul{margin:0}
 h1,.lead,.hint{word-break:auto-phrase;line-break:strict}
-.card h3,.scene,.pl-dl dd{word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere}
+.card h4,.scene,.pl-dl dd{word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere}
 .grid>li{display:flex}
 .grid>li>.card{flex:1;min-width:0}
 h1{word-break:keep-all}
@@ -60,7 +60,7 @@ ul{padding:0;list-style:none}
 .card:hover .play,.card:focus-within .play{opacity:1;background:var(--accent)}
 .body{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px;flex:1}
 .use{align-self:flex-start;font-size:13px;font-weight:600;line-height:1.4;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:3px 8px}
-.card h3{font-size:17px;line-height:1.45;font-weight:700}
+.card h4{font-size:17px;line-height:1.45;font-weight:700}
 .open{all:unset;cursor:pointer}
 .open::after{content:"";position:absolute;inset:0;z-index:1}
 .open:focus-visible{outline:none}
@@ -137,7 +137,7 @@ body.modal-open{overflow:hidden}
   .works-head{padding-top:14px;margin-bottom:12px}
   .works-head h2{font-size:18px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .card h3{font-size:16px}
+  .card h4{font-size:16px}
   .body{padding:10px 10px 12px}
   .bar{padding:6px 8px}
   .no{font-size:14px}
@@ -161,3 +161,17 @@ body.modal-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+
+/* V9: ジャンル別の区切り */
+.genre-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.genre-nav a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;min-height:40px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+.genre-nav a:hover{border-color:var(--accent);color:var(--accent)}
+.genre-nav .num{font:500 12px/1 var(--mono);color:var(--muted);background:var(--bg);border-radius:999px;padding:4px 7px}
+.genre{padding-top:34px;scroll-margin-top:12px}
+.genre-h{display:flex;align-items:baseline;gap:10px;font-size:19px;font-weight:700;padding-left:12px;border-left:4px solid var(--accent)}
+.genre-h .count{font-size:14px;font-weight:500;color:var(--muted)}
+.genre-d{margin:8px 0 16px;font-size:14px;color:var(--muted);word-break:auto-phrase;line-break:strict}
+.pl-info h2{text-wrap:balance;word-break:auto-phrase}
+@media(max-width:640px){.genre{padding-top:26px}.genre-h{font-size:17px}.genre-nav a{padding:6px 12px;font-size:13px}}
+/* PC幅は5列: 各ジャンル(最大5作品)が1行に収まり、1枚だけ次の行に落ちない */
+@media(min-width:1100px){.wrap{max-width:1280px}.genre .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}.genre .card h4{font-size:16px}}

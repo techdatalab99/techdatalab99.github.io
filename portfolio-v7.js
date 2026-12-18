@@ -1,7 +1,16 @@
 (() => {
   'use strict';
   const rk = w => (Number.isFinite(w.rank) ? w.rank : 1e9);
-  const works = (window.WORKS || []).slice().sort((a, b) => rk(a) - rk(b) || String(a.number).localeCompare(String(b.number)));
+  // ジャンル（works.json の group）。並び順と見出し・説明はここで決める
+  const GENRES = [
+    ['training', '社内教育・業務マニュアル', '新人研修や日々の作業手順など、社内で繰り返す説明を1本にまとめる動画です。'],
+    ['customer', 'お客様へのご案内', '来店・入居・受付・チェックインなど、お客様ごとに繰り返すご案内を伝える動画です。'],
+    ['product', '商品の使い方・組み立て', '購入後の初期設定や操作、組み立て手順を、画面や図で順に見せる動画です。'],
+    ['sales', '営業・サービス説明', '商談前の共通説明や事業の概要を、相手が変わっても同じ内容で伝える動画です。'],
+    ['promo', '告知・広告PV', 'イベント告知や新商品の紹介を、音楽と映像の勢いで印象づける短い映像です（ナレーションなし）。'],
+  ];
+  const gi = w => { const i = GENRES.findIndex(g => g[0] === w.group); return i < 0 ? GENRES.length : i; };
+  const works = (window.WORKS || []).slice().sort((a, b) => gi(a) - gi(b) || rk(a) - rk(b) || String(a.number).localeCompare(String(b.number)));
   const $ = id => document.getElementById(id);
   const grid = $('grid'), dlg = $('player'), video = $('pl-video');
   const native = typeof dlg.showModal === 'function';
@@ -15,6 +24,21 @@
 
   $('spec-count').textContent = works.length;
   $('works-count').textContent = works.length;
+
+  // ジャンルの見出し・説明・一覧と、上の「ジャンルへ移動」を作る
+  const jump = $('genre-nav'), lists = {};
+  [...GENRES, ['other', 'その他', '']].forEach(([key, name, desc]) => {
+    const n = works.filter(w => (GENRES[gi(w)] || ['other'])[0] === key).length;
+    if (!n) return;
+    const sec = el('section', 'genre'); sec.id = `genre-${key}`; sec.setAttribute('aria-labelledby', `genre-${key}-h`);
+    const h3 = el('h3', 'genre-h', name); h3.id = `genre-${key}-h`;
+    h3.append(el('span', 'count', `${n}作品`));
+    sec.append(h3);
+    if (desc) sec.append(el('p', 'genre-d', desc));
+    lists[key] = el('ul', 'grid'); sec.append(lists[key]); grid.append(sec);
+    const a = el('a', null, name); a.href = `#genre-${key}`; a.append(el('span', 'num', String(n)));
+    jump.append(a);
+  });
 
   works.forEach((w, i) => {
     const li = el('li'); li.id = w.anchor || `work-${w.number}`;
@@ -30,19 +54,19 @@
     if (i < 4) img.fetchPriority = 'high';
     thumb.append(img, el('span', 'play'));
     const body = el('div', 'body');
-    const h3 = el('h3');
+    const h3 = el('h4');
     const open = el('button', 'open', w.title); open.type = 'button';
     open.setAttribute('aria-label', `${label(w)} を再生`);
     open.addEventListener('click', () => show(i, open));
     h3.append(open);
     const meta = el('p', 'meta');
-    meta.append(el('b', null, w.style), `・${w.gender}AI音声`);
+    meta.append(el('b', null, w.style), w.gender === 'BGMのみ' ? `・${w.voice}` : `・${w.gender}AI音声`);
     const copy = el('button', 'copy', '番号と題名をコピー'); copy.type = 'button';
     copy.setAttribute('aria-label', `${label(w)} をコピー`);
     copy.addEventListener('click', () => copyText(label(w)));
     body.append(el('span', 'use', w.use_label), h3, el('p', 'scene', w.card_benefit || w.when), meta, copy);
     card.append(bar, thumb, body);
-    li.append(card); grid.append(li);
+    li.append(card); lists[(GENRES[gi(w)] || ['other'])[0]].append(li);
   });
 
   function fill(w) {
@@ -53,8 +77,8 @@
     $('pl-when').textContent = w.when;
     $('pl-desc').textContent = w.desc;
     $('pl-benefit').textContent = w.benefit;
-    $('pl-style').textContent = `${w.style}（字幕つき）`;
-    $('pl-voice').textContent = `${w.gender}AI音声（VOICEVOX:${w.voice}）`;
+    $('pl-style').textContent = w.gender === 'BGMのみ' ? `${w.style}（ナレーションなし）` : `${w.style}（字幕つき）`;
+    $('pl-voice').textContent = w.gender === 'BGMのみ' ? `${w.voice}（自作の合成デモ曲・${w.bpm} BPM）` : `${w.gender}AI音声（VOICEVOX:${w.voice}）`;
     $('pl-time').textContent = longTime(w.seconds);
     $('pl-prev').disabled = cur === 0;
     $('pl-next').disabled = cur === works.length - 1;
